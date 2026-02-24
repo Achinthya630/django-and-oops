@@ -1,0 +1,78 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'todo_styles.css' %}" />
+
+<h1>My Todo List</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="Enter task" />
+  <button type="submit">Add</button>
+</form>
+
+{% comment %}
+<div class="tasks">
+  <ul>
+    {% for task in tasks %}
+    <li>
+      {% if task.completed %}
+      <strike>{{ task.title }}</strike>
+      {% else %} {{ task.title }}
+      <a href="{% url 'todo:complete' task.id %}">Mark Complete</a>
+      {% endif %}
+      <a href="{% url 'todo:delete' task.id %}">Delete</a>
+      <a href="{% url 'todo:edit' task.id %}">Edit</a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endcomment %}
+
+<div class="tasks">
+  <table border="0" cellpadding="10">
+    {% comment %}
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    {% endcomment %}
+
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <!-- Task Title -->
+        <td>
+          {% if task.completed %}
+          <strike>{{ task.title }}</strike>
+          {% else %} {{ task.title }} {% endif %}
+        </td>
+
+        <!-- Status -->
+        <td>
+          {% if task.completed %} Completed ✅ {% else %} Pending ⏳ {% endif %}
+        </td>
+
+        <!-- Buttons -->
+        <td>
+          {% if not task.completed %}
+          <a href="{% url 'todo:complete' task.id %}">
+            <button class="task-button">✔</button>
+          </a>
+          {% endif %}
+
+          <a href="{% url 'todo:edit' task.id %}">
+            <button class="task-button">✎</button>
+          </a>
+
+          <a href="{% url 'todo:delete' task.id %}">
+            <button class="task-button">🗑</button>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,15 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'todo_styles.css' %}" />
+<h1>Edit Task</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  <input type="text" name="title" value="{{ task.title }}" />
+  <button type="submit">Save</button>
+</form>
+<div class="back-button-container">
+  <button class="back-button">
+    <a href="{% url 'todo:home' %}">Back</a>
+  </button>
+</div>
